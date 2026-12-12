@@ -58,7 +58,7 @@ export default function Dashboard({ onLogout }) {
 
       <section className="counts">
         {STAGES.map((s) => (
-          <button key={s} className={s === stage ? 'active' : ''} onClick={() => setStage(s === stage ? '' : s)}>
+          <button key={s} className={`count ${s} ${s === stage ? 'active' : ''}`} onClick={() => setStage(s === stage ? '' : s)}>
             <strong>{candidates.filter((c) => c.stage === s).length}</strong> {s}
           </button>
         ))}
@@ -101,7 +101,7 @@ export default function Dashboard({ onLogout }) {
                 <td>{c.email}</td>
                 <td>{c.job?.title}</td>
                 <td>
-                  <select value={c.stage} onChange={(e) => run(`/candidates/${c._id}`, { method: 'PUT', body: { stage: e.target.value } })}>
+                  <select className={`stage ${c.stage}`} value={c.stage} onChange={(e) => run(`/candidates/${c._id}`, { method: 'PUT', body: { stage: e.target.value } })}>
                     {STAGES.map((s) => <option key={s}>{s}</option>)}
                   </select>
                 </td>
