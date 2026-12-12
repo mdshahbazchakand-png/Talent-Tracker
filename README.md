@@ -99,8 +99,8 @@ The first version of the backend and frontend was scaffolded with a separate AI 
 ![Check: 401 without a token](screenshots/activity1-verify-401.png)
 - **Prompt:** asked Code0 to explain how login protects the candidate routes, without changing files.
 - **How it helped:** it traced the flow from login through the Bearer token check in `middleware/auth.js` and pointed out that there are no roles or ownership checks.
--- **What I verified:** I confirmed the cause in the code, then measured the real server with 10 requests per email and took the median. Before the fix: 105.6 ms for a known email against 7.7 ms for an unknown email. I denied a timing script Code0 proposed because it did not wait for the async call and did not test the real login route. After Code0's fix (compare against a dummy hash): 97.5 ms against 103.2 ms. My first re-test showed no change because the server had not restarted; after a restart the times matched. Login with the correct password still works. One timing test is not a security proof.
-- **Outcome:** I can explain the flow and added the missing ownership checks to the limitations above.
+- **What I verified:** I called `GET /api/candidates` without a token and got "Please log in". My first attempt failed with a connection error because my server was not running; I started it and repeated the request. I also read `server.js` and `middleware/auth.js` to confirm the points Code0 listed.
+- **Outcome:** I can explain the flow, and I listed the missing ownership checks under known limitations.
 
 ### Task 2: Delete job button
 ![Code0 answer](screenshots/activity2-code0-answer.png)
@@ -120,7 +120,7 @@ The first version of the backend and frontend was scaffolded with a separate AI 
 ![Timing after the fix](screenshots/activity3-timing-after.png)
 - **Prompt:** asked Code0 to review `routes/auth.js` and `middleware/auth.js` without changing files, then to fix the top finding.
 - **How it helped:** it reported a login timing difference (unknown emails skip the slow bcrypt check) and that tokens of deleted users stay valid.
-- **What I verified:** confirmed the cause in the code, then measured the real server: a known email took about 1510 ms against about 106 ms for an unknown email. I denied a timing script Code0 proposed because it did not wait for the async call and did not test the real route. After its fix (compare against a dummy hash) my first re-test showed no change because the server had not restarted; after restarting, the times were comparable (**TODO: add your median numbers**). Login with the correct password still works.
+- **What I verified:** I confirmed the cause in the code, then measured the real server with 10 requests per email and took the median. Before the fix: 105.6 ms for a known email against 7.7 ms for an unknown email. I denied a timing script Code0 proposed because it did not wait for the async call and did not test the real login route. After Code0's fix (compare against a dummy hash): 97.5 ms against 103.2 ms. My first re-test showed no change because the server had not restarted; after a restart the times matched. Login with the correct password still works. One timing test is not a security proof.
 - **Outcome:** timing fix committed; the token-revocation finding is documented as a limitation.
 
 <!-- Add Task 4 and Task 5 here if you do them -->
