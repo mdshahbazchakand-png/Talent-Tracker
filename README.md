@@ -99,7 +99,7 @@ The first version of the backend and frontend was scaffolded with a separate AI 
 ![Check: 401 without a token](screenshots/activity1-verify-401.png)
 - **Prompt:** asked Code0 to explain how login protects the candidate routes, without changing files.
 - **How it helped:** it traced the flow from login through the Bearer token check in `middleware/auth.js` and pointed out that there are no roles or ownership checks.
-- **What I verified:** called `GET /api/candidates` without a token and received "Please log in".
+-- **What I verified:** I confirmed the cause in the code, then measured the real server with 10 requests per email and took the median. Before the fix: 105.6 ms for a known email against 7.7 ms for an unknown email. I denied a timing script Code0 proposed because it did not wait for the async call and did not test the real login route. After Code0's fix (compare against a dummy hash): 97.5 ms against 103.2 ms. My first re-test showed no change because the server had not restarted; after a restart the times matched. Login with the correct password still works. One timing test is not a security proof.
 - **Outcome:** I can explain the flow and added the missing ownership checks to the limitations above.
 
 ### Task 2: Delete job button
@@ -107,6 +107,7 @@ The first version of the backend and frontend was scaffolded with a separate AI 
 ![Confirmation before delete](screenshots/activity2-confirm.png)
 ![Job without candidates deleted](screenshots/activity2-delete-ok.png)
 ![Job with candidates blocked](screenshots/activity2-delete-blocked.png)
+![Code change](screenshots/activity2-diff.png)
 - **Prompt:** asked Code0 to add a Delete button for jobs in `Dashboard.jsx` using the existing `DELETE /api/jobs/:id` route, with a confirmation and server errors shown.
 - **How it helped:** it wrote `deleteJob` and a job list, reusing my existing `run()` helper so errors appear in the error banner.
 - **What I verified:** read the `git diff`; deleted a job with no candidates (works) and one with candidates (blocked with "Job still has candidates"). I also noticed it had run a build that created `client/dist/` and added it to `.gitignore`.
@@ -114,6 +115,9 @@ The first version of the backend and frontend was scaffolded with a separate AI 
 
 ### Task 3: Security review and fix
 ![Code0 security review](screenshots/activity3-code0-review.png)
+![Code0 fix](screenshots/activity3-code0-fix.png)
+![Timing before the fix](screenshots/activity3-timing-before.png)
+![Timing after the fix](screenshots/activity3-timing-after.png)
 - **Prompt:** asked Code0 to review `routes/auth.js` and `middleware/auth.js` without changing files, then to fix the top finding.
 - **How it helped:** it reported a login timing difference (unknown emails skip the slow bcrypt check) and that tokens of deleted users stay valid.
 - **What I verified:** confirmed the cause in the code, then measured the real server: a known email took about 1510 ms against about 106 ms for an unknown email. I denied a timing script Code0 proposed because it did not wait for the async call and did not test the real route. After its fix (compare against a dummy hash) my first re-test showed no change because the server had not restarted; after restarting, the times were comparable (**TODO: add your median numbers**). Login with the correct password still works.
