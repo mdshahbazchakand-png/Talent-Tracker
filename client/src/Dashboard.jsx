@@ -46,6 +46,11 @@ export default function Dashboard({ onLogout }) {
     if (await run(path, { method: 'POST', body })) form.reset();
   }
 
+  async function deleteJob(job) {
+    if (!window.confirm(`Delete job "${job.title}"?`)) return;
+    await run(`/jobs/${job._id}`, { method: 'DELETE' });
+  }
+
   const shown = stage ? candidates.filter((c) => c.stage === stage) : candidates;
 
   return (
@@ -69,6 +74,15 @@ export default function Dashboard({ onLogout }) {
         <input name="location" placeholder="Location" />
         <button>Add job</button>
       </form>
+
+      <div className="jobs">
+        {jobs.map((j) => (
+          <div key={j._id}>
+            <span>{j.title}</span>
+            <button onClick={() => deleteJob(j)}>Delete job</button>
+          </div>
+        ))}
+      </div>
 
       <form onSubmit={(e) => add(e, '/candidates')}>
         <input name="name" placeholder="Candidate name" required />
