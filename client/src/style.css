@@ -1,0 +1,14 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #1d2330; }
+main { max-width: 900px; margin: auto; padding: 16px; }
+header { display: flex; justify-content: space-between; align-items: center; }
+form, .filters, .counts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+input, select, button { padding: 8px; border: 1px solid #ccd1da; border-radius: 6px; font: inherit; }
+button { background: #fff; cursor: pointer; }
+form button, .counts .active { background: #2457d6; color: #fff; }
+.login { max-width: 320px; }
+.login form { flex-direction: column; }
+.link { border: 0; background: none; color: #2457d6; }
+.table { overflow-x: auto; background: #fff; padding: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e5e8ee; }
+.error { color: #b3261e; }
