@@ -98,7 +98,6 @@ Tested manually with PowerShell and the browser:
 
 I used the Code0 (CodeZero) VS Code extension with GitHub Copilot CLI as its coding agent, in "asks first" mode so I approved each change. I read every diff, ran the app myself and rejected one suggestion I judged unhelpful.
 
-The first version of the backend and frontend was scaffolded with a separate AI assistant (Claude). I then ran, tested and modified it, and I use Code0 for the activities below.
 
 ### Task 1: Understanding the authentication flow
 ![Code0 answer](screenshots/activity1-code0-answer.png)
