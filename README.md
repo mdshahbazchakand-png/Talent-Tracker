@@ -127,5 +127,3 @@ The first version of the backend and frontend was scaffolded with a separate AI 
 - **How it helped:** it reported a login timing difference (unknown emails skip the slow bcrypt check) and that tokens of deleted users stay valid.
 - **What I verified:** I confirmed the cause in the code, then measured the real server with 10 requests per email and took the median. Before the fix: 105.6 ms for a known email against 7.7 ms for an unknown email. I denied a timing script Code0 proposed because it did not wait for the async call and did not test the real login route. After Code0's fix (compare against a dummy hash): 97.5 ms against 103.2 ms. My first re-test showed no change because the server had not restarted; after a restart the times matched. Login with the correct password still works. One timing test is not a security proof.
 - **Outcome:** timing fix committed; the token-revocation finding is documented as a limitation.
-
-<!-- Add Task 4 and Task 5 here if you do them -->
