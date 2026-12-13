@@ -69,7 +69,6 @@ Open http://localhost:5173, choose "Create an account" and use your `SIGNUP_CODE
 ![Dashboard](screenshots/dashboard.png)
 
 ## Testing
-![Database check](screenshots/database-check.png)
 
 Tested manually with PowerShell and the browser:
 
@@ -83,6 +82,9 @@ Tested manually with PowerShell and the browser:
 - Clicking a stage counter filters the table to that stage; clicking it again clears the filter
 - A clean clone of the repository installs and runs by following this README
 - Database check: a stage change made in the browser appears in the `candidates` collection in MongoDB (checked with MongoDB Compass)
+
+![Database check](screenshots/database-check.png)
+
 
 ## Known limitations
 
