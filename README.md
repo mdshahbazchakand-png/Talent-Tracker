@@ -66,8 +66,7 @@ npm run dev
 Open http://localhost:5173, choose "Create an account" and use your `SIGNUP_CODE`.
 
 ## Screenshots
-
-<!-- TODO: add your screenshots, e.g. ![Dashboard](screenshots/dashboard.png) -->
+![Dashboard](screenshots/dashboard.png)
 
 ## Testing
 
@@ -75,10 +74,13 @@ Tested manually with PowerShell and the browser:
 
 - Registration with a wrong signup code is rejected; with the right code it works
 - Job and candidate routes return 401 without a token
-- Duplicate candidate (same email and job) returns a clear error
-- Invalid email and missing fields return 400 with a message
+- Adding a candidate with the same email and job shows "This record already exists"
+- An invalid email is blocked by the browser form with a clear message
 - Deleting a job with candidates is blocked; deleting an empty job works
-- Stage changes, search and filters update the table and counters
+- Stage changes update the table and the stage counters
+- Search by name and the job filter narrow the table correctly
+- Clicking a stage counter filters the table to that stage; clicking it again clears the filter
+- A clean clone of the repository installs and runs by following this README
 
 ## Known limitations
 
@@ -116,6 +118,7 @@ The first version of the backend and frontend was scaffolded with a separate AI 
 ### Task 3: Security review and fix
 ![Code0 security review](screenshots/activity3-code0-review.png)
 ![Code0 fix](screenshots/activity3-code0-fix.png)
+![Code change](screenshots/activity3-diff.png)
 ![Timing before the fix](screenshots/activity3-timing-before.png)
 ![Timing after the fix](screenshots/activity3-timing-after.png)
 - **Prompt:** asked Code0 to review `routes/auth.js` and `middleware/auth.js` without changing files, then to fix the top finding.
